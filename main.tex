@@ -35,11 +35,7 @@
 \maketitle
 
 \begin{abstract}
-Sparse covariance makes nonprivate principal component analysis nearly dimension free, even when the leading eigenvector is dense. Whether this remains true under approximate differential privacy was left open by Kumar et al. (COLT 2026). We prove that it does not. For centered Gaussians whose covariance has five nonzeros per row, condition number below two, constant eigengap, and sub-Gaussian scale one, squared-sine error $\Delta$ requires
-\[
-\Omega\!\left(\frac1\Delta+\frac{\sqrt d}{\eps\sqrt\Delta}\right)
-\]
-samples under $(\eps,\delta)$-differential privacy, whenever $\delta\lesssim \eps/[\sqrt d\log(2\sqrt d/\eps)]$. Sparse covariance estimation followed by Davis--Kahan matches this rate up to logarithms for $\delta>0$. The hard family is a diagonally congruence-scaled constant-degree expander. It preserves row sparsity and a uniform spectral gap while its exact dense leading vector encodes $\Theta(d)$ continuous parameters. A stable projector decoder converts PCA error into parameter error. A Gaussian score attack with high-moment privacy transfer then yields the accuracy-dependent square-root barrier. This resolves the lower-bound question on a normalized constant-row-sparse Gaussian subclass of the model identified by Kumar et al.
+Sparse covariance makes nonprivate principal component analysis nearly dimension free, even when the leading eigenvector is dense. Whether this remains true under approximate differential privacy was left open by Kumar et al. (COLT 2026). We prove that it does not. For centered Gaussians whose covariance has five nonzeros per row, condition number below two, constant eigengap, and sub-Gaussian scale one, squared-sine error $\Delta$ requires \[ \Omega\!\left(\frac1\Delta+\frac{\sqrt d}{\eps\sqrt\Delta}\right) \] samples under $(\eps,\delta)$-differential privacy, whenever $\delta\lesssim \eps/[\sqrt d\log(2\sqrt d/\eps)]$. Sparse covariance estimation followed by Davis--Kahan matches this rate up to logarithms for $\delta>0$. The hard family is a diagonally congruence-scaled constant-degree expander. It preserves row sparsity and a uniform spectral gap while its exact dense leading vector encodes $\Theta(d)$ continuous parameters. A stable projector decoder converts PCA error into parameter error. A Gaussian score attack with high-moment privacy transfer then yields the accuracy-dependent square-root barrier. This resolves the lower-bound question on a normalized constant-row-sparse Gaussian subclass of the model identified by Kumar et al.
 \end{abstract}
 
 \section{Introduction}
@@ -67,8 +63,7 @@ Diagonal congruence preserves the zero pattern and maps the null vector $\1$ to 
 
 \begin{table}[t]
 \centering
-\scriptsize
-\setlength{\tabcolsep}{3pt}
+\scriptsize \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Setting & covariance & leading vector & ambient private term \\
@@ -88,14 +83,7 @@ This work, Gaussian subclass & five per row & dense & $\sqrt d/(\eps\sqrt\Delta)
 
 \section{Model and main result}\label{sec:model}
 
-A symmetric matrix is $k$-row-column sparse if every row and column has at most $k$ nonzero entries. We use replace-one adjacency. A randomized algorithm $A$ is $(\eps,\delta)$-differentially private if for every pair of datasets differing in one observation and every measurable output event $E$,
-\[
-\Pp\{A(X)\in E\}\le e^\eps\Pp\{A(X')\in E\}+\delta.
-\]
-The PCA loss is sign invariant:
-\[
-\ell(\widehat v,v)=\sin^2\angle(\widehat v,v)=1-(\widehat v^Tv)^2.
-\]
+A symmetric matrix is $k$-row-column sparse if every row and column has at most $k$ nonzero entries. We use replace-one adjacency. A randomized algorithm $A$ is $(\eps,\delta)$-differentially private if for every pair of datasets differing in one observation and every measurable output event $E$, \[ \Pp\{A(X)\in E\}\le e^\eps\Pp\{A(X')\in E\}+\delta. \] The PCA loss is sign invariant: \[ \ell(\widehat v,v)=\sin^2\angle(\widehat v,v)=1-(\widehat v^Tv)^2. \]
 
 For constants $g_0>0$ and integer $d$, let $\cG_d(g_0)$ be the centered Gaussian distributions $N(0,\Sigma)$ satisfying
 \begin{equation}\label{eq:model-class}
@@ -112,21 +100,12 @@ There are universal constants $d_0,\Delta_0,c,c_\delta,g_0>0$ with the following
 0\le\delta\le
 \frac{c_\delta\eps}{\sqrt d\log(2\sqrt d/\eps)}.
 \end{equation}
-If an $(\eps,\delta)$-DP algorithm based on $n$ independent samples satisfies
-\[
-\inf_{P\in\cG_d(g_0)}
-\Pp_P\{\ell(\widehat v,v_1(\Sigma))\le\Delta\}\ge\frac23,
-\]
-then
+If an $(\eps,\delta)$-DP algorithm based on $n$ independent samples satisfies \[ \inf_{P\in\cG_d(g_0)} \Pp_P\{\ell(\widehat v,v_1(\Sigma))\le\Delta\}\ge\frac23, \] then
 \begin{equation}\label{eq:lower-main}
 n\ge c\max\left\{\frac1\Delta,
 \frac{\sqrt d}{\eps\sqrt\Delta}\right\}.
 \end{equation}
-For $0<\delta<1$ and failure probability $0<\beta<1$, there is an $(\eps,\delta)$-DP algorithm such that, for every $P\in\cG_d(g_0)$,
-\[
-\Pp_P\{\ell(\widehat v,v_1(\Sigma))\le\Delta\}\ge1-\beta,
-\]
-and whose sample size obeys
+For $0<\delta<1$ and failure probability $0<\beta<1$, there is an $(\eps,\delta)$-DP algorithm such that, for every $P\in\cG_d(g_0)$, \[ \Pp_P\{\ell(\widehat v,v_1(\Sigma))\le\Delta\}\ge1-\beta, \] and whose sample size obeys
 \begin{equation}\label{eq:upper-main}
 n=O\!\left[
 \frac1\Delta\log\frac d\beta+
@@ -161,27 +140,11 @@ v_\theta=\frac{a}{\|a\|_2}.
 Every covariance row has exactly five nonzero entries.
 \end{proposition}
 
-The proof is short but a naive appeal to invariance of the gap under scaling would be wrong because diagonal congruence is not similarity. Since $D_\theta^{-1}a=\1$, the scaled Laplacian annihilates $a$. Conditioning follows from $3/4\le a_i\le5/4$ and $0\preceq L_0\preceq2I$. For the gap, take $x\perp a$ and write $y=D_\theta^{-1}x=z+\bar y\1$ with $z\perp\1$. The weighted zero-mean relation $\sum_i a_i^2y_i=0$ implies $|\bar y|\le C\|z\|_2/\sqrt d$. Therefore
-\[
-x^TD_\theta^{-1}L_0D_\theta^{-1}x
-=z^TL_0z
-\ge c\|x\|_2^2.
-\]
-Appendix~\ref{app:spectral} gives explicit constants. On graph edges and the diagonal, the entries are
-\[
-(\Sigma_\theta)_{ii}=1-\frac\tau{a_i^2},
-\qquad
-(\Sigma_\theta)_{ij}=\frac\tau{4a_ia_j}.
-\]
-This makes exact five-sparsity transparent.
+The proof is short but a naive appeal to invariance of the gap under scaling would be wrong because diagonal congruence is not similarity. Since $D_\theta^{-1}a=\1$, the scaled Laplacian annihilates $a$. Conditioning follows from $3/4\le a_i\le5/4$ and $0\preceq L_0\preceq2I$. For the gap, take $x\perp a$ and write $y=D_\theta^{-1}x=z+\bar y\1$ with $z\perp\1$. The weighted zero-mean relation $\sum_i a_i^2y_i=0$ implies $|\bar y|\le C\|z\|_2/\sqrt d$. Therefore \[ x^TD_\theta^{-1}L_0D_\theta^{-1}x =z^TL_0z \ge c\|x\|_2^2. \] Appendix~\ref{app:spectral} gives explicit constants. On graph edges and the diagonal, the entries are \[ (\Sigma_\theta)_{ii}=1-\frac\tau{a_i^2}, \qquad (\Sigma_\theta)_{ij}=\frac\tau{4a_ia_j}. \] This makes exact five-sparsity transparent.
 
 \subsection{Stable decoding from a projector}
 
-Let $P_\theta=v_\theta v_\theta^T$. Given any unit output $w$, flip its sign if $\sum_{j\notin U}w_j<0$, and put
-\[
-b(w)=\frac1{|U^c|}\sum_{j\notin U}w_j.
-\]
-If $b(w)<1/(2\sqrt d)$, define $T(w)=0$. Otherwise define, for $j\in U$,
+Let $P_\theta=v_\theta v_\theta^T$. Given any unit output $w$, flip its sign if $\sum_{j\notin U}w_j<0$, and put \[ b(w)=\frac1{|U^c|}\sum_{j\notin U}w_j. \] If $b(w)<1/(2\sqrt d)$, define $T(w)=0$. Otherwise define, for $j\in U$,
 \begin{equation}\label{eq:decoder}
 T_j(w)=\clip_{[-1,1]}
 \left(\frac{w_j/b(w)-1}{\kappa}\right).
@@ -213,12 +176,7 @@ for a sufficiently small universal $\eta$.
 
 We next lower bound $N$ from \eqref{eq:mse}. The argument follows the generalized-fingerprinting and score-attack line \citep{kamath2022fingerprinting,cai2025score,narayanan2024better,portella2025covariance,lyu2025geometry}. Our construction supplies the local geometry needed to obtain the sparse spectral rate.
 
-For $h\in\R^m$, extend $h$ by zeros outside $U$ and let
-\[
-H_h=\partial_hD_\theta^{-1}
-=\diag\left(-\frac{\kappa h_j}{a_j^2}\mathbf1\{j\in U\}\right).
-\]
-The directional covariance derivative is
+For $h\in\R^m$, extend $h$ by zeros outside $U$ and let \[ H_h=\partial_hD_\theta^{-1} =\diag\left(-\frac{\kappa h_j}{a_j^2}\mathbf1\{j\in U\}\right). \] The directional covariance derivative is
 \begin{equation}\label{eq:cov-derivative}
 \dot\Sigma_h=-\tau\left(H_hL_0D_\theta^{-1}+D_\theta^{-1}L_0H_h\right).
 \end{equation}
@@ -250,12 +208,7 @@ Give the parameter coordinates the independent prior density
 \begin{equation}\label{eq:prior}
 \pi(t)=\cos^2(\pi t/2)\mathbf1_{[-1,1]}(t).
 \end{equation}
-It vanishes at the boundary and its prior score $\rho(t)=\partial_t\log\pi(t)$ has second moment $\pi^2$. Integration by parts yields
-\[
-\E\left[(T_j-\theta_j)
-\left(\sum_{i=1}^NS_{ij}+\rho(\theta_j)\right)\right]=1.
-\]
-The bounded decoder and the uniformly regular Gaussian family justify differentiation under the integral. Summing and using \eqref{eq:mse} gives
+It vanishes at the boundary and its prior score $\rho(t)=\partial_t\log\pi(t)$ has second moment $\pi^2$. Integration by parts yields \[ \E\left[(T_j-\theta_j) \left(\sum_{i=1}^NS_{ij}+\rho(\theta_j)\right)\right]=1. \] The bounded decoder and the uniformly regular Gaussian family justify differentiation under the integral. Summing and using \eqref{eq:mse} gives
 \begin{equation}\label{eq:signal}
 \E\left\langle T-\theta,\sum_{i=1}^NS_i\right\rangle
 \ge(1-\pi\sqrt\eta)m
@@ -277,11 +230,7 @@ Suppose laws $P,Q$ satisfy both $(\eps,\delta)$ privacy inequalities and $0<\eps
 When $\delta=0$, the second term is absent.
 \end{lemma}
 
-For sample $i$, compare the real law $P_i$ with a ghost law $Q_i$ in which the algorithm sees an independent replacement $X_i'$ while the score retains $X_i$. Conditional on the parameter, the other data, and both versions of sample $i$, the output distributions are private for two fixed neighboring datasets. Hence the mixed joint laws satisfy Lemma~\ref{lem:transfer} in both directions. Under $Q_i$, the decoder and retained sample are conditionally independent. For
-\[
-Z_i=\langle T-\theta,S(\theta,X_i)\rangle,
-\]
-equations \eqref{eq:fisher} and \eqref{eq:score-moment} give
+For sample $i$, compare the real law $P_i$ with a ghost law $Q_i$ in which the algorithm sees an independent replacement $X_i'$ while the score retains $X_i$. Conditional on the parameter, the other data, and both versions of sample $i$, the output distributions are private for two fixed neighboring datasets. Hence the mixed joint laws satisfy Lemma~\ref{lem:transfer} in both directions. Under $Q_i$, the decoder and retained sample are conditionally independent. For \[ Z_i=\langle T-\theta,S(\theta,X_i)\rangle, \] equations \eqref{eq:fisher} and \eqref{eq:score-moment} give
 \begin{equation}\label{eq:zi-bounds}
 \E_{Q_i}Z_i=0,
 \qquad
@@ -296,22 +245,13 @@ If $\delta=0$, Lemma~\ref{lem:transfer} directly gives $|\E Z_i|\le C\eps\kappa\
 \le C\eps\kappa\sqrt m
 +C\delta\kappa m\log(1/\delta).
 \end{equation}
-The range \eqref{eq:delta-range}, with $c_\delta$ sufficiently small, gives
-\[
-\delta\sqrt m\log(1/\delta)
-\le Cc_\delta(1+\log(1/c_\delta))\eps.
-\]
-Thus the second term is a small multiple of the first. Comparing the sum of \eqref{eq:one-sample} with \eqref{eq:signal} proves
+The range \eqref{eq:delta-range}, with $c_\delta$ sufficiently small, gives \[ \delta\sqrt m\log(1/\delta) \le Cc_\delta(1+\log(1/c_\delta))\eps. \] Thus the second term is a small multiple of the first. Comparing the sum of \eqref{eq:one-sample} with \eqref{eq:signal} proves
 \begin{equation}\label{eq:privacy-lower}
 N\ge c\frac{\sqrt m}{\eps\kappa}
 =\Omega\!\left(\frac{\sqrt d}{\eps\sqrt\Delta}\right).
 \end{equation}
 
-For the ordinary-information term, the scores are conditionally independent and centered, so
-\[
-\E\left\|\sum_{i=1}^NS_i\right\|_2^2\le CN\kappa^2m.
-\]
-Cauchy--Schwarz with \eqref{eq:mse} and \eqref{eq:signal} yields $N\ge c/\kappa^2=c/\Delta$. Since $N=Bn$ for constant $B$, Theorem~\ref{thm:main}'s lower bound follows.
+For the ordinary-information term, the scores are conditionally independent and centered, so \[ \E\left\|\sum_{i=1}^NS_i\right\|_2^2\le CN\kappa^2m. \] Cauchy--Schwarz with \eqref{eq:mse} and \eqref{eq:signal} yields $N\ge c/\kappa^2=c/\Delta$. Since $N=Bn$ for constant $B$, Theorem~\ref{thm:main}'s lower bound follows.
 
 \section{Matching upper bound}\label{sec:upper}
 
@@ -323,13 +263,7 @@ n=O\!\left[
 \log\frac d\beta\log\frac d\delta\log\frac{nd}\beta
 \right].
 \end{equation}
-On $\cG_d(g_0)$, take $k=5$, $\sigma=1$, and $\alpha=(g_0/2)\sqrt\Delta$. Davis--Kahan perturbation theory \citep{davis1970rotation} gives
-\[
-\sin\angle(\widehat v,v_1)
-\le\frac{2\|\widehat\Sigma-\Sigma\|_\op}{g_0}
-\le\sqrt\Delta.
-\]
-Substitution in \eqref{eq:kumar-upper} proves \eqref{eq:upper-main}.
+On $\cG_d(g_0)$, take $k=5$, $\sigma=1$, and $\alpha=(g_0/2)\sqrt\Delta$. Davis--Kahan perturbation theory \citep{davis1970rotation} gives \[ \sin\angle(\widehat v,v_1) \le\frac{2\|\widehat\Sigma-\Sigma\|_\op}{g_0} \le\sqrt\Delta. \] Substitution in \eqref{eq:kumar-upper} proves \eqref{eq:upper-main}.
 
 \section{Related work and scope}\label{sec:related}
 
@@ -348,98 +282,19 @@ Substitution in \eqref{eq:kumar-upper} proves \eqref{eq:upper-main}.
 
 \section{Proof of the spectral proposition}\label{app:spectral}
 
-We give all constants needed for Proposition~\ref{prop:spectral}. A simple $4$-regular graph exists for every $d\ge5$. Friedman's theorem implies that for every sufficiently large $d$ there is one whose nonprincipal adjacency eigenvalues have magnitude at most $2\sqrt3+0.1$. Therefore its normalized Laplacian obeys
-\[
-\lambda_2(L_0)\ge1-\frac{2\sqrt3+0.1}{4}>0.10=:g.
-\]
-The positive gap also gives connectivity.
+We give all constants needed for Proposition~\ref{prop:spectral}. A simple $4$-regular graph exists for every $d\ge5$. Friedman's theorem implies that for every sufficiently large $d$ there is one whose nonprincipal adjacency eigenvalues have magnitude at most $2\sqrt3+0.1$. Therefore its normalized Laplacian obeys \[ \lambda_2(L_0)\ge1-\frac{2\sqrt3+0.1}{4}>0.10=:g. \] The positive gap also gives connectivity.
 
-Since $3/4\le a_i\le5/4$, congruence preserves positive semidefiniteness and
-\[
-0\preceq D_\theta^{-1}L_0D_\theta^{-1},
-\qquad
-\|D_\theta^{-1}L_0D_\theta^{-1}\|_\op
-\le\left(\frac43\right)^2\cdot2=\frac{32}{9}.
-\]
-With $\tau=1/8$,
-\[
-\frac59I\preceq\Sigma_\theta\preceq I.
-\]
+Since $3/4\le a_i\le5/4$, congruence preserves positive semidefiniteness and \[ 0\preceq D_\theta^{-1}L_0D_\theta^{-1}, \qquad \|D_\theta^{-1}L_0D_\theta^{-1}\|_\op \le\left(\frac43\right)^2\cdot2=\frac{32}{9}. \] With $\tau=1/8$, \[ \frac59I\preceq\Sigma_\theta\preceq I. \]
 
-Because $D_\theta^{-1}a=\1$,
-\[
-D_\theta^{-1}L_0D_\theta^{-1}a=0.
-\]
-Connectivity and invertibility of $D_\theta$ imply that the kernel is exactly $\operatorname{span}\{a\}$. Hence $v_\theta=a/\|a\|_2$ is the simple leading eigenvector and its eigenvalue is one.
+Because $D_\theta^{-1}a=\1$, \[ D_\theta^{-1}L_0D_\theta^{-1}a=0. \] Connectivity and invertibility of $D_\theta$ imply that the kernel is exactly $\operatorname{span}\{a\}$. Hence $v_\theta=a/\|a\|_2$ is the simple leading eigenvector and its eigenvalue is one.
 
-For the gap, take $x\perp a$ and set $y=D_\theta^{-1}x$. Write $y=z+\bar y\1$, where $z\perp\1$. Then
-\[
-0=x^Ta=\sum_i a_i^2y_i
-=\sum_i a_i^2z_i+\bar y\sum_i a_i^2.
-\]
-The weight bounds give
-\[
-|\bar y|
-\le\frac{\|a^2\|_2}{\sum_i a_i^2}\|z\|_2
-\le\frac{25}{9\sqrt d}\|z\|_2.
-\]
-It follows that
-\[
-\|y\|_2^2=\|z\|_2^2+d\bar y^2
-\le\frac{706}{81}\|z\|_2^2,
-\qquad
-\|x\|_2^2\le\frac{25}{16}\|y\|_2^2
-\le\frac{17650}{1296}\|z\|_2^2.
-\]
-Since $L_0\1=0$,
-\[
-x^TD_\theta^{-1}L_0D_\theta^{-1}x
-=z^TL_0z
-\ge g\|z\|_2^2
-\ge\frac{1296g}{17650}\|x\|_2^2.
-\]
-Thus the covariance gap is at least
-\[
-g_0=\frac18\frac{1296g}{17650}>0.
-\]
-Diagonal congruence preserves the graph zero pattern. Every row has four positive edge entries and one positive diagonal entry, proving exact five-sparsity. Finally, if $X\sim N(0,\Sigma_\theta)$, then
-\[
-\E e^{u^TX}=e^{u^T\Sigma_\theta u/2}\le e^{\|u\|_2^2/2},
-\]
-which proves the claimed sub-Gaussian scale.
+For the gap, take $x\perp a$ and set $y=D_\theta^{-1}x$. Write $y=z+\bar y\1$, where $z\perp\1$. Then \[ 0=x^Ta=\sum_i a_i^2y_i =\sum_i a_i^2z_i+\bar y\sum_i a_i^2. \] The weight bounds give \[ |\bar y| \le\frac{\|a^2\|_2}{\sum_i a_i^2}\|z\|_2 \le\frac{25}{9\sqrt d}\|z\|_2. \] It follows that \[ \|y\|_2^2=\|z\|_2^2+d\bar y^2 \le\frac{706}{81}\|z\|_2^2, \qquad \|x\|_2^2\le\frac{25}{16}\|y\|_2^2 \le\frac{17650}{1296}\|z\|_2^2. \] Since $L_0\1=0$, \[ x^TD_\theta^{-1}L_0D_\theta^{-1}x =z^TL_0z \ge g\|z\|_2^2 \ge\frac{1296g}{17650}\|x\|_2^2. \] Thus the covariance gap is at least \[ g_0=\frac18\frac{1296g}{17650}>0. \] Diagonal congruence preserves the graph zero pattern. Every row has four positive edge entries and one positive diagonal entry, proving exact five-sparsity. Finally, if $X\sim N(0,\Sigma_\theta)$, then \[ \E e^{u^TX}=e^{u^T\Sigma_\theta u/2}\le e^{\|u\|_2^2/2}, \] which proves the claimed sub-Gaussian scale.
 
 \section{Decoder and amplification details}\label{app:decoder}
 
 \subsection{Proof of Lemma~\ref{lem:decoder}}
 
-Let $r=\|a\|_2$ and orient $w$ toward $v=a/r$. Write $w=v+e$. The true denominator is $b(v)=1/r$, and
-\[
-\frac4{5\sqrt d}\le\frac1r\le\frac4{3\sqrt d}.
-\]
-Also
-\[
-|b(w)-1/r|
-\le\frac{\|e_{U^c}\|_2}{\sqrt{|U^c|}}.
-\]
-For a sufficiently small universal projector loss, the complement sum has the correct sign and $b(w)>1/(2\sqrt d)$. The fallback is inactive. Put $\bar e=|U^c|^{-1}\sum_{j\in U^c}e_j$. Direct algebra gives
-\[
-\frac{w_j}{b(w)}-a_j
-=\frac{e_j-a_j\bar e}{1/r+\bar e}.
-\]
-Using $|1/r+\bar e|^{-2}\le Cd$, $a_j\le5/4$, and $m\bar e^2\le\|e_{U^c}\|_2^2$ yields
-\[
-\sum_{j\in U}\left(\frac{w_j}{b(w)}-a_j\right)^2
-\le Cd\|e\|_2^2.
-\]
-Coordinatewise clipping cannot increase distance to $\theta\in[-1,1]^m$. Therefore
-\[
-\|T(w)-\theta\|_2^2\le C\frac d{\kappa^2}\|e\|_2^2.
-\]
-Choosing the closer sign gives
-\[
-\|e\|_2^2\le\|ww^T-vv^T\|_F^2=2\sin^2\angle(w,v),
-\]
-which completes the proof.
+Let $r=\|a\|_2$ and orient $w$ toward $v=a/r$. Write $w=v+e$. The true denominator is $b(v)=1/r$, and \[ \frac4{5\sqrt d}\le\frac1r\le\frac4{3\sqrt d}. \] Also \[ |b(w)-1/r| \le\frac{\|e_{U^c}\|_2}{\sqrt{|U^c|}}. \] For a sufficiently small universal projector loss, the complement sum has the correct sign and $b(w)>1/(2\sqrt d)$. The fallback is inactive. Put $\bar e=|U^c|^{-1}\sum_{j\in U^c}e_j$. Direct algebra gives \[ \frac{w_j}{b(w)}-a_j =\frac{e_j-a_j\bar e}{1/r+\bar e}. \] Using $|1/r+\bar e|^{-2}\le Cd$, $a_j\le5/4$, and $m\bar e^2\le\|e_{U^c}\|_2^2$ yields \[ \sum_{j\in U}\left(\frac{w_j}{b(w)}-a_j\right)^2 \le Cd\|e\|_2^2. \] Coordinatewise clipping cannot increase distance to $\theta\in[-1,1]^m$. Therefore \[ \|T(w)-\theta\|_2^2\le C\frac d{\kappa^2}\|e\|_2^2. \] Choosing the closer sign gives \[ \|e\|_2^2\le\|ww^T-vv^T\|_F^2=2\sin^2\angle(w,v), \] which completes the proof.
 
 \subsection{Constant-block amplification}
 
@@ -447,144 +302,41 @@ Let $B$ be a fixed odd integer. Partition $N=Bn$ samples into disjoint blocks an
 
 Conditional on $\theta$, the block successes are independent with probability at least $2/3$. A Chernoff bound shows that a strict majority is successful with probability at least $1-e^{-cB}$. Every successful projector lies within $R=\sqrt{2\Delta}$ of $P_\theta$. A successful candidate has median pairwise distance at most $2R$. The selected candidate also has median distance at most $2R$, and its median ball intersects the successful majority. It is therefore within $3R$ of $P_\theta$, which means its squared-sine loss is at most $9\Delta$.
 
-Apply Lemma~\ref{lem:decoder} on this event. Off the event, the squared decoder loss is at most $4m$. With $\kappa=K\sqrt\Delta$,
-\[
-\E\|T-\theta\|_2^2
-\le C\frac{d\Delta}{\kappa^2}+4me^{-cB}
-\le C\frac d{K^2}+4me^{-cB}.
-\]
-Choose $K$ first and $B$ second to make this at most $\eta m$. Finally choose $\Delta_0\le\min\{c_0/18,1/(16K^2)\}$ so that the decoder's local-radius condition holds and $\kappa\le1/4$.
+Apply Lemma~\ref{lem:decoder} on this event. Off the event, the squared decoder loss is at most $4m$. With $\kappa=K\sqrt\Delta$, \[ \E\|T-\theta\|_2^2 \le C\frac{d\Delta}{\kappa^2}+4me^{-cB} \le C\frac d{K^2}+4me^{-cB}. \] Choose $K$ first and $B$ second to make this at most $\eta m$. Finally choose $\Delta_0\le\min\{c_0/18,1/(16K^2)\}$ so that the decoder's local-radius condition holds and $\kappa\le1/4$.
 
 \section{Gaussian score geometry}\label{app:score}
 
-Differentiating $D_\theta^{-1}L_0D_\theta^{-1}$ gives \eqref{eq:cov-derivative}. The weight bounds imply
-\[
-\|H_h\|_F\le\frac{16}{9}\kappa\|h\|_2,
-\]
-so
-\[
-\|\dot\Sigma_h\|_F
-\le2\tau\|H_h\|_F\|L_0\|_\op\|D_\theta^{-1}\|_\op
-\le C\kappa\|h\|_2.
-\]
-For $h=e_j$, $H_h$ has rank one. Each summand in \eqref{eq:cov-derivative} has rank at most one, proving rank at most two. The same calculation in operator norm gives $\|\partial_j\Sigma_\theta\|_\op\le C\kappa$.
+Differentiating $D_\theta^{-1}L_0D_\theta^{-1}$ gives \eqref{eq:cov-derivative}. The weight bounds imply \[ \|H_h\|_F\le\frac{16}{9}\kappa\|h\|_2, \] so \[ \|\dot\Sigma_h\|_F \le2\tau\|H_h\|_F\|L_0\|_\op\|D_\theta^{-1}\|_\op \le C\kappa\|h\|_2. \] For $h=e_j$, $H_h$ has rank one. Each summand in \eqref{eq:cov-derivative} has rank at most one, proving rank at most two. The same calculation in operator norm gives $\|\partial_j\Sigma_\theta\|_\op\le C\kappa$.
 
-Write $X=\Sigma_\theta^{1/2}G$ for $G\sim N(0,I)$. Then \eqref{eq:score-form} is one half of a centered quadratic form $G^TBG-\operatorname{tr}B$, where $B=\Sigma_\theta^{-1/2}\dot\Sigma_h\Sigma_\theta^{-1/2}$. The standard identity
-\[
-\E(G^TBG-\operatorname{tr}B)^2=2\|B\|_F^2
-\]
-proves \eqref{eq:fisher}. For a coordinate derivative, $B$ has rank at most two and both its operator and Frobenius norms are $O(\kappa)$. Gaussian quadratic-form moment bounds \citep{vershynin2018high} give
-\[
-\|G^TBG-\operatorname{tr}B\|_{L_q}
-\le C(\sqrt q\|B\|_F+q\|B\|_\op)
-\le C\kappa q,
-\]
-which proves \eqref{eq:score-moment}.
+Write $X=\Sigma_\theta^{1/2}G$ for $G\sim N(0,I)$. Then \eqref{eq:score-form} is one half of a centered quadratic form $G^TBG-\operatorname{tr}B$, where $B=\Sigma_\theta^{-1/2}\dot\Sigma_h\Sigma_\theta^{-1/2}$. The standard identity \[ \E(G^TBG-\operatorname{tr}B)^2=2\|B\|_F^2 \] proves \eqref{eq:fisher}. For a coordinate derivative, $B$ has rank at most two and both its operator and Frobenius norms are $O(\kappa)$. Gaussian quadratic-form moment bounds \citep{vershynin2018high} give \[ \|G^TBG-\operatorname{tr}B\|_{L_q} \le C(\sqrt q\|B\|_F+q\|B\|_\op) \le C\kappa q, \] which proves \eqref{eq:score-moment}.
 
 \section{Score identity and privacy proof}\label{app:privacy}
 
 \subsection{Bayesian identity}
 
-The density in \eqref{eq:prior} is normalized because its integral over $[-1,1]$ is one. Its score is
-\[
-\rho(t)=-\pi\tan(\pi t/2),
-\qquad
-\E_\pi\rho(t)^2=\pi^2.
-\]
-The decoder is bounded. The covariance eigenvalues stay in $[1/2,1]$, and all parameter derivatives are uniformly bounded. These facts justify differentiating the Gaussian likelihood under the integral. Since $\pi$ vanishes at both endpoints, integration by parts gives
-\[
-0=\int\partial_{\theta_j}
-\left[(T_j-\theta_j)p_\theta(X_1^N)\pi^{\otimes m}(\theta)\right]
-\,d\theta\,dX_1^N.
-\]
-Expanding the derivative yields
-\[
-\E\left[(T_j-\theta_j)
-\left(\sum_{i=1}^NS_{ij}+\rho(\theta_j)\right)\right]=1.
-\]
-After summing,
-\[
-\E\left\langle T-\theta,\sum_iS_i\right\rangle
-=m-\E\langle T-\theta,\rho(\theta)\rangle.
-\]
-Cauchy--Schwarz and \eqref{eq:mse} bound the last term in magnitude by $\pi\sqrt\eta m$. This proves \eqref{eq:signal}.
+The density in \eqref{eq:prior} is normalized because its integral over $[-1,1]$ is one. Its score is \[ \rho(t)=-\pi\tan(\pi t/2), \qquad \E_\pi\rho(t)^2=\pi^2. \] The decoder is bounded. The covariance eigenvalues stay in $[1/2,1]$, and all parameter derivatives are uniformly bounded. These facts justify differentiating the Gaussian likelihood under the integral. Since $\pi$ vanishes at both endpoints, integration by parts gives \[ 0=\int\partial_{\theta_j} \left[(T_j-\theta_j)p_\theta(X_1^N)\pi^{\otimes m}(\theta)\right] \,d\theta\,dX_1^N. \] Expanding the derivative yields \[ \E\left[(T_j-\theta_j) \left(\sum_{i=1}^NS_{ij}+\rho(\theta_j)\right)\right]=1. \] After summing, \[ \E\left\langle T-\theta,\sum_iS_i\right\rangle =m-\E\langle T-\theta,\rho(\theta)\rangle. \] Cauchy--Schwarz and \eqref{eq:mse} bound the last term in magnitude by $\pi\sqrt\eta m$. This proves \eqref{eq:signal}.
 
 \subsection{Proof of Lemma~\ref{lem:transfer}}
 
-Let $\mu=P+Q$ and write $p=dP/d\mu$ and $q_0=dQ/d\mu$. Define the hockey-stick residuals
-\[
-r_P=(p-e^\eps q_0)_+,
-\qquad
-r_Q=(q_0-e^\eps p)_+.
-\]
-The two approximate-privacy inequalities give $\int r_Pd\mu\le\delta$ and $\int r_Qd\mu\le\delta$. Pointwise,
-\[
-|p-q_0|\le(e^\eps-1)q_0+r_P+r_Q.
-\]
-Because $e^\eps-1\le2\eps$, the first term contributes at most $2\eps\E_Q|Z|$. Since $r_P\le p$, H\"older's inequality gives
-\[
-\int|Z|r_Pd\mu
-\le\|Z\|_{L_q(P)}
-\left(\int(r_P/p)^{q/(q-1)}dP\right)^{1-1/q}
-\le\delta^{1-1/q}\|Z\|_{L_q(P)}.
-\]
-The $Q$ residual is symmetric. If $\delta=0$, both residuals vanish. This proves the lemma.
+Let $\mu=P+Q$ and write $p=dP/d\mu$ and $q_0=dQ/d\mu$. Define the hockey-stick residuals \[ r_P=(p-e^\eps q_0)_+, \qquad r_Q=(q_0-e^\eps p)_+. \] The two approximate-privacy inequalities give $\int r_Pd\mu\le\delta$ and $\int r_Qd\mu\le\delta$. Pointwise, \[ |p-q_0|\le(e^\eps-1)q_0+r_P+r_Q. \] Because $e^\eps-1\le2\eps$, the first term contributes at most $2\eps\E_Q|Z|$. Since $r_P\le p$, H\"older's inequality gives \[ \int|Z|r_Pd\mu \le\|Z\|_{L_q(P)} \left(\int(r_P/p)^{q/(q-1)}dP\right)^{1-1/q} \le\delta^{1-1/q}\|Z\|_{L_q(P)}. \] The $Q$ residual is symmetric. If $\delta=0$, both residuals vanish. This proves the lemma.
 
 \subsection{Coupled real and ghost laws}
 
 Draw $\theta$, $X_1,\ldots,X_N$, an independent $X_i'$, and the mechanism randomness on one probability space. Under $P_i$, compute the decoder from $D=(X_1,\ldots,X_i,\ldots,X_N)$. Under $Q_i$, compute it from $D^{(i)}=(X_1,\ldots,X_i',\ldots,X_N)$. In both laws, retain $\theta$, $X_i$, $X_i'$, the other data, and the score of $X_i$ as side information.
 
-Conditional on all side information, $D$ and $D^{(i)}$ are fixed neighboring datasets. The two conditional output laws obey both privacy inequalities. Integrating over side information proves the same for $P_i,Q_i$. Under $Q_i$, $T$ is independent of $X_i$ conditional on $\theta$, hence $\E_{Q_i}Z_i=0$. Conditional Cauchy--Schwarz and \eqref{eq:fisher} give
-\[
-\E_{Q_i}|Z_i|
-\le C\kappa\E_{Q_i}\|T-\theta\|_2
-\le C\kappa\sqrt m.
-\]
-The global clipping implies $|T_j-\theta_j|\le2$, so
-\[
-|Z_i|\le2\sum_{j=1}^m|S_{ij}|.
-\]
-Minkowski's inequality and \eqref{eq:score-moment} give the $L_q$ bounds in \eqref{eq:zi-bounds} under both laws. This proves \eqref{eq:one-sample} by Lemma~\ref{lem:transfer}.
+Conditional on all side information, $D$ and $D^{(i)}$ are fixed neighboring datasets. The two conditional output laws obey both privacy inequalities. Integrating over side information proves the same for $P_i,Q_i$. Under $Q_i$, $T$ is independent of $X_i$ conditional on $\theta$, hence $\E_{Q_i}Z_i=0$. Conditional Cauchy--Schwarz and \eqref{eq:fisher} give \[ \E_{Q_i}|Z_i| \le C\kappa\E_{Q_i}\|T-\theta\|_2 \le C\kappa\sqrt m. \] The global clipping implies $|T_j-\theta_j|\le2$, so \[ |Z_i|\le2\sum_{j=1}^m|S_{ij}|. \] Minkowski's inequality and \eqref{eq:score-moment} give the $L_q$ bounds in \eqref{eq:zi-bounds} under both laws. This proves \eqref{eq:one-sample} by Lemma~\ref{lem:transfer}.
 
-It remains to check the $\delta$ algebra. Let
-\[
-x_0=\frac{c_\delta\eps}{\sqrt d\log(2\sqrt d/\eps)}.
-\]
-Choose $d_0$ and $c_\delta$ so that $x_0\le e^{-2}$. Since $x\log(1/x)$ is increasing on $(0,e^{-1})$, every $0<\delta\le x_0$ satisfies
-\[
-\delta\sqrt m\log(1/\delta)
-\le x_0\sqrt m\log(1/x_0)
-\le Cc_\delta(1+\log(1/c_\delta))\eps.
-\]
-Choosing $c_\delta$ once more makes this an arbitrarily small multiple of $\eps$. Summing \eqref{eq:one-sample} and comparing with \eqref{eq:signal} proves \eqref{eq:privacy-lower}. The $\delta=0$ case follows from the pure-DP branch without using $\log(1/\delta)$.
+It remains to check the $\delta$ algebra. Let \[ x_0=\frac{c_\delta\eps}{\sqrt d\log(2\sqrt d/\eps)}. \] Choose $d_0$ and $c_\delta$ so that $x_0\le e^{-2}$. Since $x\log(1/x)$ is increasing on $(0,e^{-1})$, every $0<\delta\le x_0$ satisfies \[ \delta\sqrt m\log(1/\delta) \le x_0\sqrt m\log(1/x_0) \le Cc_\delta(1+\log(1/c_\delta))\eps. \] Choosing $c_\delta$ once more makes this an arbitrarily small multiple of $\eps$. Summing \eqref{eq:one-sample} and comparing with \eqref{eq:signal} proves \eqref{eq:privacy-lower}. The $\delta=0$ case follows from the pure-DP branch without using $\log(1/\delta)$.
 
 \subsection{Ordinary-information term}
 
-Conditional on $\theta$, the sample scores are independent and centered. Equation \eqref{eq:fisher} applied to coordinate directions gives
-\[
-\E\left[\left.\left\|\sum_{i=1}^NS_i\right\|_2^2\right|\theta\right]
-=N\sum_{j=1}^m\E[S_{1j}^2\mid\theta]
-\le CN\kappa^2m.
-\]
-Together with \eqref{eq:mse} and \eqref{eq:signal},
-\[
-\frac m2
-\le\sqrt{\E\|T-\theta\|_2^2}
-\sqrt{\E\left\|\sum_iS_i\right\|_2^2}
-\le C\sqrt{\eta m}\sqrt{N\kappa^2m}.
-\]
-Thus $N\ge c/\kappa^2=c/(K^2\Delta)$. Absorbing the fixed $K$ and amplification factor $B$ into the universal constant proves the ordinary term in \eqref{eq:lower-main}.
+Conditional on $\theta$, the sample scores are independent and centered. Equation \eqref{eq:fisher} applied to coordinate directions gives \[ \E\left[\left.\left\|\sum_{i=1}^NS_i\right\|_2^2\right|\theta\right] =N\sum_{j=1}^m\E[S_{1j}^2\mid\theta] \le CN\kappa^2m. \] Together with \eqref{eq:mse} and \eqref{eq:signal}, \[ \frac m2 \le\sqrt{\E\|T-\theta\|_2^2} \sqrt{\E\left\|\sum_iS_i\right\|_2^2} \le C\sqrt{\eta m}\sqrt{N\kappa^2m}. \] Thus $N\ge c/\kappa^2=c/(K^2\Delta)$. Absorbing the fixed $K$ and amplification factor $B$ into the universal constant proves the ordinary term in \eqref{eq:lower-main}.
 
 \section{Upper-bound specialization}\label{app:upper}
 
 Theorem 22 of \citet{kumar2026curse} applies for $(\eps,\delta,\alpha,\beta)\in(0,1)^4$ and gives an operator-norm covariance estimate with error at most $\alpha\sigma^2$ under the sample condition in \eqref{eq:kumar-upper}. It assumes only row-column sparsity of the covariance, not sparsity of its leading eigenvector. In our class, $k=5$, $\sigma=1$, and the absolute and relative eigengaps are both at least $g_0$ because $\lambda_1=1$.
 
-Set $\alpha=(g_0/2)\sqrt\Delta$. For $\Delta\le1$, the covariance perturbation is below half the gap. Davis--Kahan gives
-\[
-\sin\angle(\widehat v,v_1)
-\le\frac{2\alpha}{g_0}=\sqrt\Delta.
-\]
-Substituting $k=5$ and this value of $\alpha$ in \eqref{eq:kumar-upper} proves \eqref{eq:upper-main}. The theorem and its algorithm use approximate-DP primitives and $\log(d/\delta)$, so this reduction makes no upper claim at $\delta=0$.
+Set $\alpha=(g_0/2)\sqrt\Delta$. For $\Delta\le1$, the covariance perturbation is below half the gap. Davis--Kahan gives \[ \sin\angle(\widehat v,v_1) \le\frac{2\alpha}{g_0}=\sqrt\Delta. \] Substituting $k=5$ and this value of $\alpha$ in \eqref{eq:kumar-upper} proves \eqref{eq:upper-main}. The theorem and its algorithm use approximate-DP primitives and $\log(d/\delta)$, so this reduction makes no upper claim at $\delta=0$.
 
 \section{Numerical sanity checks}\label{app:numerical}
 
