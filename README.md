@@ -30,5 +30,5 @@ differential privacy, principal component analysis, sparse covariance, lower bou
 
 ## Files
 
-- `main_old_2026-08-10.pdf`, the paper as first published, with its OpenTimestamps proof `main_old_2026-08-10.pdf.ots`.
-- source: `iclr2027_conference.bst`, `iclr2027_conference.sty`, `main.tex`, `references.bib`.
+- source: `iclr2027_conference.bst`, `iclr2027_conference.sty`, `main_2026-08-10.tex`, `references.bib`.
+- also: `main_2026-08-10.pdf`.
