@@ -4,7 +4,7 @@ Sparse covariance makes nonprivate principal component analysis nearly dimension
 
 Research question: Does row sparsity of the covariance matrix make differentially private PCA nearly dimension free? A dense leading eigenvector can force a square-root dependence on dimension even with a constant eigengap.
 
-[Read the paper](main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25691443) · [Paper page](https://mltheory.dev/p/the-square-root-barrier-for-private-pca-of-sparse-gaussian-covariances.html) · [Numerical supplement](supplement_README.txt)
+[Read the paper](main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25691443) · [Paper page](https://mltheory.dev/p/the-square-root-barrier-for-private-pca-of-sparse-gaussian-covariances.html) · [Numerical supplement](supplement_README.txt) · [alphaXiv](https://www.alphaxiv.org/abs/2701.private-pca-sparse-gaussian-covariances)
 
 Keywords: differential privacy, principal component analysis, sparse covariance, minimax rates
 
